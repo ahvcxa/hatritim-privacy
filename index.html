@@ -98,7 +98,7 @@
     <header>
       <span class="badge">com.hatritim.app</span>
       <h1>HatRitim Gizlilik Politikası</h1>
-      <div class="meta">Son Güncelleme: 11 Aralık 2026 · Türkçe &amp; English Summary below</div>
+      <div class="meta">Son Güncelleme: 25 Aralık 2026 · Türkçe &amp; English Summary below</div>
     </header>
 
     <section>
@@ -148,16 +148,21 @@
     </section>
 
     <section>
-      <h2>4. Üçüncü Taraf Harita ve Yaya Yönlendirme İstekleri</h2>
+      <h2>4. Üçüncü Taraf Harita, Ulaşım ve Yaya Yönlendirme İstekleri</h2>
       <p>
         Uygulamanın tüm iletişimleri yalnızca şifreli <strong>HTTPS</strong> üzerinden gerçekleştirilir
         (<code>usesCleartextTraffic="false"</code>). Çevrimdışı katalog cihaz içindedir; ancak çevrimiçi özellikler
-        kullanıldığında aşağıdaki açık kaynaklı servislere anlık (geçici) ağ istekleri gönderilir:
+        kullanıldığında aşağıdaki açık servislere anlık (geçici) ağ istekleri gönderilir:
       </p>
       <ul>
         <li>
           <strong>OpenFreeMap (<code>tiles.openfreemap.org</code>):</strong> Haritada görüntülenen bölgenin vektör harita
           karolarını indirmek için.
+        </li>
+        <li>
+          <strong>İBB İETT Açık Web Servisleri (<code>api.ibb.gov.tr</code>):</strong> Yalnızca kullanıcı bir otobüs
+          durağının <em>"Yaklaşan Otobüsler"</em> canlı panosunu açtığında, ilgili hat kodları için anlık otobüs konumu ve
+          planlı sefer saatleri sorgulanır; bu isteklere kullanıcının GPS konumu veya kişisel kimliği eklenmez.
         </li>
         <li>
           <strong>OpenStreetMap FOSSGIS Valhalla / OSRM (<code>valhalla1.openstreetmap.de</code>,
@@ -167,8 +172,15 @@
         </li>
       </ul>
       <p>
-        Bu üçüncü taraf servisler standart HTTP ağ günlüğü kapsamında IP adresi ve istek koordinatlarını kendi gizlilik
+        Bu üçüncü taraf servisler standart HTTP ağ günlüğü kapsamında IP adresi ve istek parametrelerini kendi gizlilik
         politikaları çerçevesinde geçici olarak işleyebilir; HatRitim bu isteklere hiçbir kullanıcı kimliği eklemez.
+      </p>
+      <p class="notice">
+        <strong>Açık Veri ve Açık Kaynak Atıfları:</strong> Uygulamadaki toplu ulaşım hat, durak ve sefer verileri
+        <em>İstanbul Büyükşehir Belediyesi Açık Veri Portalı (data.ibb.gov.tr)</em> kaynaklarını içermekte olup
+        <em>İBB Açık Veri Lisansı (CC BY 4.0)</em> kapsamında sunulmaktadır. Harita verileri © OpenStreetMap katkıcıları
+        (ODbL), vektör karolar OpenFreeMap / OpenMapTiles, harita motoru MapLibre Native (BSD-2-Clause) ve temel istemci
+        kütüphaneleri AndroidX / Kotlinx / OkHttp (Apache-2.0) lisanslarıyla kullanılmaktadır.
       </p>
     </section>
 
@@ -205,14 +217,15 @@
       </p>
       <ul>
         <li><strong>Location &amp; Foreground Service:</strong> Precise/approximate location and <code>FOREGROUND_SERVICE_LOCATION</code> are used solely for on-device transit corridor matching, live ETA notifications, and destination get-off alerts while the app is open or a user-initiated trip/get-off alarm is active; the foreground service stops automatically when leaving the app without an active trip or alarm. Background location permission is not requested.</li>
-        <li><strong>Ephemeral Network Requests (HTTPS only):</strong> Vector map tiles are fetched from OpenFreeMap, and optional pedestrian walking routes are requested ephemerally from public OpenStreetMap Valhalla/OSRM routers. No location history or personal profile is stored on any server.</li>
+        <li><strong>Ephemeral Network Requests (HTTPS only):</strong> Vector map tiles are fetched from OpenFreeMap, optional pedestrian walking routes are requested ephemerally from public OpenStreetMap Valhalla/OSRM routers, and on-demand bus stop arrival/timetable queries send only transit line codes (with zero user coordinates or identifiers) to IBB IETT public web services (<code>api.ibb.gov.tr</code>). No location history or personal profile is stored on any server.</li>
+        <li><strong>Open Data &amp; Open Source Attributions:</strong> Public transit data incorporates datasets from the Istanbul Metropolitan Municipality Open Data Portal (<code>data.ibb.gov.tr</code>) licensed under the IBB Open Data License (CC BY 4.0). Map data © OpenStreetMap contributors (ODbL), tiles via OpenFreeMap / OpenMapTiles, rendered with MapLibre Native (BSD-2-Clause) and Apache-2.0 libraries.</li>
         <li><strong>Local Storage:</strong> User favorites and alert settings are stored strictly on-device with cloud backup disabled.</li>
         <li><strong>Contact:</strong> <a href="mailto:inanbatuhan5@gmail.com">inanbatuhan5@gmail.com</a></li>
       </ul>
     </section>
 
     <footer>
-      HatRitim · OpenStreetMap contributors (ODbL) · OpenFreeMap · MapLibre Native
+      HatRitim · İBB Açık Veri Portalı (CC BY 4.0) · OpenStreetMap contributors (ODbL) · OpenFreeMap · MapLibre Native
     </footer>
   </main>
 </body>
